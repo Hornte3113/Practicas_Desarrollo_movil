@@ -1,7 +1,5 @@
 package com.alixmontesinos.zero.ui.navigation
 
-
-
 import androidx.compose.runtime.Composable
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.navigation.NavHostController
@@ -10,8 +8,6 @@ import androidx.navigation.compose.composable
 import com.alixmontesinos.zero.ui.screens.DashboardScreen
 import com.alixmontesinos.zero.ui.screens.FormScreen
 import com.alixmontesinos.zero.ui.screens.ThemeScreen
-import com.alixmontesinos.zero.viewmodel.FormViewModel
-import com.alixmontesinos.zero.viewmodel.ThemeViewModel
 
 object Routes {
     const val Dashboard = "dashboard"
@@ -29,12 +25,10 @@ fun AppNavHost(nav: NavHostController) {
             )
         }
         composable(Routes.Theme) {
-            val vm: ThemeViewModel = hiltViewModel()
-            ThemeScreen(vm)
+            ThemeScreen(vm = hiltViewModel(), navController = nav)
         }
         composable(Routes.Form) {
-            val vm: FormViewModel = hiltViewModel()
-            FormScreen(vm)
+            FormScreen(vm = hiltViewModel(), navController = nav)
         }
     }
 }
