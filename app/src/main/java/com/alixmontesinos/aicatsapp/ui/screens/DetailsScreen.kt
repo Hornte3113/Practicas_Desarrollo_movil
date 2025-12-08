@@ -122,11 +122,11 @@ fun DetailsScreen(
 
                             Spacer(modifier = Modifier.height(24.dp))
 
-                            // A more prominent favorite button inspired by the reference design
+
                             if (isFavorite) {
                                 OutlinedButton(
                                     onClick = { favoritesViewModel.removeFavorite(id) },
-                                    shape = RoundedCornerShape(50), // For a pill shape
+                                    shape = RoundedCornerShape(50),
                                     colors = ButtonDefaults.outlinedButtonColors(contentColor = MaterialTheme.colorScheme.primary)
                                 ) {
                                     Icon(Icons.Filled.Favorite, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
