@@ -90,7 +90,7 @@ fun FavoriteItem(
             Icon(
                 imageVector = Icons.Filled.Delete,
                 contentDescription = "Eliminar favorito",
-                tint = Color.Red,
+                tint = MaterialTheme.colorScheme.primary,
                 modifier = Modifier.size(32.dp)
             )
         }
