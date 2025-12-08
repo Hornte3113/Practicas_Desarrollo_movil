@@ -44,6 +44,16 @@ fun HomeScreen(
             text = "Buscar gatitos",
             style = MaterialTheme.typography.titleLarge
         )
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.End
+        ) {
+            Button(onClick = { navController.navigate(Routes.FAVORITES) }) {
+                Text("Favoritos")
+            }
+        }
+
+        Spacer(modifier = Modifier.height(8.dp))
 
         Spacer(modifier = Modifier.height(8.dp))
 
@@ -112,15 +122,16 @@ fun HomeScreen(
                             imageUrl = cat.imageUrl,
                             modifier = Modifier.height(170.dp),
                             onClick = {
+                                val encodedId = Uri.encode(cat.id)
                                 val encodedName = Uri.encode(cat.name)
-                                val encodedUrl = Uri.encode(cat.imageUrl)
 
                                 navController.navigate(
-                                    "${Routes.DETAILS}/$encodedName/$encodedUrl"
+                                    "${Routes.DETAILS}/$encodedId/$encodedName"
                                 )
                             }
                         )
                     }
+
                 }
             }
         }

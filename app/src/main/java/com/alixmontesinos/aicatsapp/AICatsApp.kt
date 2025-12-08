@@ -10,6 +10,9 @@ import com.alixmontesinos.aicatsapp.ui.screens.DetailsScreen
 import com.alixmontesinos.aicatsapp.ui.screens.HomeScreen
 import com.alixmontesinos.aicatsapp.ui.screens.SplashScreen
 import com.alixmontesinos.aicatsapp.util.Routes
+import com.alixmontesinos.aicatsapp.ui.screens.FavoritesScreen
+import androidx.navigation.compose.composable
+import androidx.navigation.navArgument
 
 @Composable
 fun AICatsApp() {
@@ -35,19 +38,23 @@ fun AICatsApp() {
 
         // details/{name}/{imageUrl}
         composable(
-            route = "${Routes.DETAILS}/{name}/{imageUrl}",
+            route = "${Routes.DETAILS}/{id}/{name}",
             arguments = listOf(
-                navArgument("name") { type = NavType.StringType },
-                navArgument("imageUrl") { type = NavType.StringType }
+                navArgument("id") { type = NavType.StringType },
+                navArgument("name") { type = NavType.StringType }
             )
         ) { backStackEntry ->
+            val id = backStackEntry.arguments?.getString("id") ?: ""
             val name = backStackEntry.arguments?.getString("name") ?: "Cat"
-            val imageUrl = backStackEntry.arguments?.getString("imageUrl") ?: ""
 
             DetailsScreen(
-                name = name,
-                imageUrl = imageUrl
+                id = id,
+                name = name
             )
         }
+        composable(Routes.FAVORITES) {
+            FavoritesScreen()
+        }
+
     }
 }
