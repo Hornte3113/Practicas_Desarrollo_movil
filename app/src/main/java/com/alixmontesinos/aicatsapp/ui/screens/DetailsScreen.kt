@@ -39,15 +39,15 @@ fun DetailsScreen(
     val isLoading by detailsViewModel.isLoading.collectAsState()
     val error by detailsViewModel.error.collectAsState()
 
-    // estado local para saber si es favorito
+
     var isFavorite by remember { mutableStateOf(false) }
 
-    // cargar detalles desde la API
+
     LaunchedEffect(id) {
         detailsViewModel.loadCatDetails(id)
     }
 
-    // observar si es favorito en Room
+
     LaunchedEffect(id) {
         favoritesViewModel.isFavorite(id).collectLatest { fav ->
             isFavorite = fav
@@ -56,7 +56,7 @@ fun DetailsScreen(
 
     Surface(
         modifier = Modifier.fillMaxSize(),
-        color = MaterialTheme.colorScheme.surfaceVariant // Use a background color from the theme
+        color = MaterialTheme.colorScheme.surfaceVariant
     ) {
         Box(
             modifier = Modifier
@@ -131,7 +131,7 @@ fun DetailsScreen(
                                 ) {
                                     Icon(Icons.Filled.Favorite, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
                                     Spacer(Modifier.size(ButtonDefaults.IconSpacing))
-                                    Text("Remove from Favorites")
+                                    Text("Quitar de favoritos")
                                 }
                             } else {
                                 Button(
@@ -140,7 +140,7 @@ fun DetailsScreen(
                                 ) {
                                     Icon(Icons.Outlined.FavoriteBorder, contentDescription = null)
                                     Spacer(Modifier.size(ButtonDefaults.IconSpacing))
-                                    Text("Add to Favorites")
+                                    Text("Añadir a favoritos")
                                 }
                             }
                         }

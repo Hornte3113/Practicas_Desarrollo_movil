@@ -53,7 +53,7 @@ fun AICatsApp() {
             )
         }
         composable(Routes.FAVORITES) {
-            FavoritesScreen()
+            FavoritesScreen(navController = navController)
         }
 
     }
