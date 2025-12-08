@@ -13,8 +13,14 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.alixmontesinos.aicatsapp.ui.components.CatCard
 import com.alixmontesinos.aicatsapp.viewmodel.HomeViewModel
 
+import androidx.navigation.NavController
+import android.net.Uri
+import com.alixmontesinos.aicatsapp.util.Routes
+
+
 @Composable
 fun HomeScreen(
+    navController: NavController,
     viewModel: HomeViewModel = viewModel()
 ) {
     var searchText by remember { mutableStateOf("") }
@@ -104,7 +110,15 @@ fun HomeScreen(
                         CatCard(
                             name = cat.name,
                             imageUrl = cat.imageUrl,
-                            modifier = Modifier.height(170.dp)
+                            modifier = Modifier.height(170.dp),
+                            onClick = {
+                                val encodedName = Uri.encode(cat.name)
+                                val encodedUrl = Uri.encode(cat.imageUrl)
+
+                                navController.navigate(
+                                    "${Routes.DETAILS}/$encodedName/$encodedUrl"
+                                )
+                            }
                         )
                     }
                 }
